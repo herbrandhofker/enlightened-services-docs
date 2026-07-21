@@ -1,0 +1,131 @@
+
+21 van veel
+Re: Let's build LetMeEV together – Quick questions & proposals 🚀
+Inbox
+
+Alona Kaliuzhna
+Bijlagen
+di 14 jul, 16:59 (4 dagen geleden)
+aan mij
+
+Zo te zien is dit bericht in het Engels
+Hello Herbrand,
+
+I'm also sending you the general CRM structure we'd like to have. It should give you a good overview of the features and workflow we're looking for.
+
+If you have any questions or need any clarification, please don't hesitate to let me know.
+
+Best regards,
+
+ALONA KALIUZHNA
+
+Facturación y Operaciones
+
+     
+
+Calle Jacinto Benavente, 2A (Edificio Tripark), 28232 Las Rozas Madrid
+
+
++(34) 680 929 139
+
+
+letmecharge.net
+
+
+
+
+
+El lun, 13 jul 2026 a las 12:37, Alona Kaliuzhna (<alona@letmecharge.net>) escribió:
+Hello Herbrand,
+
+Please find below our answers to your questions.
+
+General Setup
+
+1. Name of the app
+
+The official name of the app will be LetMeCharge.
+
+Part 1 – CRM (Lead & Customer Management)
+1. How do new leads come in?
+
+The leads will come from our partner. They will send the leads to a dedicated email address, and the CRM should automatically import them from that mailbox.
+
+2. Lead distribution
+
+The proposed distribution is approximately correct, as it reflects the people who will contact these leads. However, we would like the possibility to manually adjust the lead assignment, especially for Uliana and Alona.
+
+3. Team contact details
+
+Uliana – uliana@letmecharge.net
+Alona – alona@letmecharge.net
+Melany – melany@letmecharge.net
+Elena – elena@letmepark.app
+We will provide the phone numbers separately.
+
+4. Calling from the CRM
+
+Calling directly from the CRM would be great if possible. However, we'd like to better understand how it works. Since our team works remotely, each person needs to make calls from their own mobile phone. Can the CRM support this, or would each user need a separate phone number or telephony integration?
+
+5. FAQ support during calls
+
+We don't think this is necessary.
+
+6. User Guide
+
+Yes, a short user guide would be useful, although we expect the workflow to be intuitive and easy to use.
+
+Part 2 – Communications (Email & Quotations)
+1. Importing quotations
+
+Our preferred workflow is for the quotation PDF to arrive automatically. It will be received at maria@lugenergy.es, and the CRM should automatically attach it to the corresponding project.
+
+However, if any adjustments are required before sending it to the customer, we would like to be able to edit or replace the quotation manually.
+
+2. Sending quotations
+
+The quotation email should always remain as a draft until we have reviewed it. Once everything has been checked, we will send it manually. Under no circumstances should quotations be sent automatically.
+
+3. Customizing emails
+
+We would like to use an email template that we can modify whenever necessary.
+
+4. Phone number & replies
+
+No. All quotation emails should be sent from the generic email address charger@letmecharge.net.
+
+Part 3 – Planning (Installers & Scheduling)
+1. Scheduling integration
+
+Once the installer confirms the installation date, we will enter it manually into the CRM. After the appointment has been entered, the system should automatically send the installation confirmation email to the customer.
+
+2. Customer feedback
+
+Yes, we would like the system to automatically send a customer satisfaction survey and a review request after the installation has been completed.
+
+Part 4 – Bank Account Integration (Payments)
+1. Importing invoices
+
+Invoices will be uploaded manually by our team.
+
+Please let us know if you need any further clarification.
+
+Best regards,
+
+ALONA KALIUZHNA
+
+Facturación y Operaciones
+
+     
+
+Calle Jacinto Benavente, 2A (Edificio Tripark), 28232 Las Rozas Madrid
+
+
++(34) 680 929 139
+
+
+letmecharge.net
+
+
+
+
