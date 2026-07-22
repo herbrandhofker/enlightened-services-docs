@@ -1,37 +1,49 @@
-# LetMeCharge CRM Implementation Plan (Gefaseerd Stappenplan)
+# LetMeCharge CRM Implementation Plan
 
-Dit document bevat het volledige plan voor de aanpassing van ons CRM en de integratie met onze Enlightened apps voor **LetMeCharge**.
+This document contains the complete plan for customizing our CRM and integrating it with our Enlightened apps for **LetMeCharge**.
 
 ---
 
-## 1. Funnel & Statussen (Engelstalig)
+## 1. Funnel & Statuses
 
-| Status | Omschrijving / Trigger |
+| Status | Description / Trigger |
 |---|---|
-| **1. New Lead** | Automatische CRM-import vanuit partner e-mail. Verdeeld over team (Alona 50%, Uliana 20%, Elena 20%, Melany 10%). |
-| **2. Contacted** | Eerste telefoongesprek gevoerd door sales rep. |
-| **3. Awaiting Video** | Automatische mail verzonden met unieke link voor upload van de situatievideo. |
-| **4. Video Reminder** | Na 48 uur geen video: automatische herinneringsmail. Na 96 uur: taak voor nabeltje. |
-| **5. Video Received** | Video geüpload. Notificatie naar Maria (LugEnergy) voor technische berekening. |
-| **6. Proposal Sent** | 10% marge toegevoegd. Offerte-mail klaargezet als concept (*Draft*) in Mail Concepts. |
-| **7. Installation Scheduled** | Datum ingevoerd. 50% deposit factuur gegenereerd. |
-| **8. Installation Completed** | 50% slotbetaling gematcht via Bancs. Automatische review-enquête verzonden. |
-| **9. Lost** | Klant afgehaakt of geannuleerd. |
+| **1. New Lead** | Automatic CRM import from partner email. Distributed across team (Alona 50%, Uliana 20%, Elena 20%, Melany 10%). |
+| **2. Contacted** | First phone call completed and situation video requested by sales rep. |
+| **3. Awaiting Video** | System awaits video. Automatic email sent with unique upload link. |
+| **4. Video Reminder** | No video after 48 hours: automatic reminder email. After 96 hours: task for follow-up call. |
+| **5. Video Received** | Video uploaded. Notification to Maria (LugEnergy) for technical calculation. |
+| **6. Proposal Created** | Maria prepares the quotation/calculation and sends it to the system. |
+| **7. Proposal Sent** | System adds 10% margin, sends the quotation, and requests the 50% deposit. |
+| **8. Deposit Received** | 50% deposit matched via Bancs. If unpaid after 2 weeks: automatic reminder email. If unpaid after 4 weeks: automatic CRM task for sales rep to call client. |
+| **9. Installation Process** | Project handed over to installation team (installers / Werkopdracht App). Scheduling, execution, completion photos, and final payment matching are managed under this separate process. |
+| **10. Lost** | Customer dropped out or cancelled (prior to deposit). |
 
 ---
 
-## 2. Drie-Fasen Roadmap
+## 2. Planning & Alignment
+ 
+### 🏁 Proof of Concept (PoC – Target: July 31)
+- **CRM Lead Pipeline**: English UI and statuses.
+- **Video Upload Link**: Automatic email with unique upload link for situation video.
+- **Mail Concepts**: Quotations are sent automatically as soon as Maria submits the calculation/quotation to the system. Reminder emails are saved as drafts or sent directly.
+ 
+### 🛠️ Technology Stack Choice
+- **Frontend & Backend**: **SvelteKit (JavaScript)** - chosen as the most agile environment for rapid AI integration, API development, and UI responsiveness.
+- **Database**: **PostgreSQL** - chosen for robust transactional storage, vector/JSON capabilities for AI models, and structured schema migration management.
 
-### Fase 1: Proof of Concept (PoC – Target: 24 Juli)
-- **CRM Lead Pipeline**: Engelstalige UI en statussen.
-- **Video Upload Link**: Automatische e-mail met unieke uploadlink voor situatievideo.
-- **Mail Concepts**: Offerte- en herinnerings-emails worden als concept (*Draft*) klaargezet voor handmatige controle door Alona/Uliana.
+### 🔄 Progress & Feedback Rhythm
+- **Status Meetings**: We schedule a progress and feedback session **2 times per week**.
+- **Objective**: Discuss current status, demonstrate intermediate deliveries, and address bottlenecks.
 
-### Fase 2: Financiële Automatisering
-- **Bancs**: Real-time Bunq/SEPA banktransactie sync. Automatisch matchen van de 50% deposit en 50% slotbetaling op het factuurnummer.
-- **Accountancy**: Automatische PDF-factuur- en BTW-generatie.
+---
 
-### Fase 3: Veldwerk, Portals & AI Assistance
-- **Werkopdracht App**: Digitale werkbonnen voor monteurs op locatie inclusief foto-oplevering & QR-code stickers op installaties.
-- **Customer & Mobile Installer Portal**: Portals voor klanten en monteurs.
-- **AI Assist**: AI-scan van meterkastfoto's en wekelijkse concept opvolgmails.
+## 3. Future Considerations & Safety Guidelines
+
+### 🛡️ Version Control & Deployments
+- **Zero-Downtime Operations**: Testing and acceptance procedures must be designed to never interrupt daily operations.
+- **Rollback Strategy**: Robust version control and staging environments to allow immediate rollbacks in case of unexpected bugs.
+
+### 💾 Schema & Database Changes
+- **High-Precaution Migrations**: UI adjustments and database extensions are simple, but database schema modifications (renaming/deleting fields) require maximum caution, strict migrations, and backup plans to avoid locking systems.
+- **AI Adaptability**: Future AI modules (e.g., metercab image scans, automated templates) will be integrated through modular APIs to preserve core system integrity.

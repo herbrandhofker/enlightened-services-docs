@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LetMeCharge CRM & Automation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 30, 54, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.15);
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-glow: rgba(59, 130, 246, 0.2);
+            --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+        }
+
+        /* Top Progress Indicator */
+        .progress-bar-container {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--primary));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Slide Container */
+        .slides-container {
+            position: relative;
+            flex-grow: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1200px;
+            height: 80%;
+            max-height: 700px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Slide Typography */
+        h1.slide-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Slide 1 Specific: Hero style */
+        .slide-hero {
+            align-items: center;
+            text-align: center;
+        }
+        
+        .slide-hero h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #ffffff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--primary-glow);
+            color: var(--primary);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Funnel Steps Layout (Slide 3) */
+        .funnel-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .funnel-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .funnel-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .funnel-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .funnel-card.active-step::before {
+            background: var(--primary);
+        }
+
+        .funnel-card.active-step {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: var(--primary-glow);
+        }
+
+        .funnel-number {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .funnel-card.active-step .funnel-number {
+            color: var(--primary);
+        }
+
+        .funnel-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .funnel-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Roadmap Timeline (Slide 4) */
+        .roadmap-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .roadmap-phase {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-phase:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.05);
+        }
+
+        .phase-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--accent-glow);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .phase-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .phase-list {
+            list-style: none;
+        }
+
+        .phase-list li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            position: relative;
+            padding-left: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .phase-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Team Grid (Slide 5) */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.1);
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .member-role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .share-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 99px;
+            background: rgba(139, 92, 246, 0.1);
+            color: #c084fc;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        /* Footer Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            background: rgba(11, 15, 25, 0.8);
+            border-top: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 24px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .slide-counter {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Utility classes */
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .features-list {
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Installation Steps CSS */
+        .installation-steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .inst-step {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            gap: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        .inst-step:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.02);
+            transform: translateX(4px);
+        }
+        .inst-step-num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            min-width: 30px;
+        }
+        .inst-step-content {
+            flex-grow: 1;
+        }
+        .inst-step-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.15rem;
+        }
+        .inst-step-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Indicator -->
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Slides -->
+    <div class="slides-container">
+        
+        <!-- Slide 1: Welcome -->
+        <div class="slide slide-hero active" id="slide-0">
+            <span class="tag">LetMeCharge CRM</span>
+            <h1>CRM & Automation</h1>
+            <p class="slide-subtitle" style="font-size: 1.5rem; margin-top: 1rem; max-width: 700px;">
+                Optimizing and scaling the EV charger installation process with Enlightened Apps.
+            </p>
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="nextSlide()">Start Presentation →</button>
+            </div>
+        </div>
+
+        <!-- Slide 2: Doelstelling -->
+        <div class="slide" id="slide-1">
+            <span class="tag">The Mission</span>
+            <h1 class="slide-title">Why Automation?</h1>
+            <p class="slide-subtitle">We transform manual actions into a seamless, scalable process.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div>
+                        <div class="feature-title">Faster Turnaround</div>
+                        <div class="feature-text">Automatic triggers shorten the wait time for video uploads and proposal approvals.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <div>
+                        <div class="feature-title">Consistent Communication</div>
+                        <div class="feature-text">All communication flows via email templates and fixed follow-up terms.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💸</div>
+                    <div>
+                        <div class="feature-title">Error-Free Finance</div>
+                        <div class="feature-text">Automatic 50% deposit & final payment matching via Bancs and automated invoice generation.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div>
+                        <div class="feature-title">Central Overview</div>
+                        <div class="feature-text">One source of truth for sales, administration, and installers in the field.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: De Funnel -->
+        <div class="slide" id="slide-2">
+            <span class="tag">Process Flow</span>
+            <h1 class="slide-title">The 10 Funnel Statuses</h1>
+            <p class="slide-subtitle">Click on a status to view the background automation.</p>
+            
+            <div class="funnel-grid">
+                <div class="funnel-card active-step" onclick="selectFunnel(this, 'Automatic CRM import from partner emails. The system immediately runs a registry/postal API check to verify the address and geolocates it, flagging issues before distribution.')">
+                    <div class="funnel-number">01</div>
+                    <div class="funnel-name">New Lead</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'First contact by sales rep and direct request for the situation video.')">
+                    <div class="funnel-number">02</div>
+                    <div class="funnel-name">Contacted (Req. Video)</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'System awaits video. Automatic email sent with unique upload link.')">
+                    <div class="funnel-number">03</div>
+                    <div class="funnel-name">Awaiting Video</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'No video? Automatic mail after 48 hours. After 96 hours, sales gets a calling task.')">
+                    <div class="funnel-number">04</div>
+                    <div class="funnel-name">Video Reminder</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'Customer uploads video and enters estimated cable distance in meters. Automatic notification to Maria (LugEnergy) for calculation.')">
+                    <div class="funnel-number">05</div>
+                    <div class="funnel-name">Video Received</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'Maria prepares the quotation/calculation and sends it to the system.')">
+                    <div class="funnel-number">06</div>
+                    <div class="funnel-name">Proposal Created</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'System adds 10% margin, sends the quotation, and requests the 50% deposit.')">
+                    <div class="funnel-number">07</div>
+                    <div class="funnel-name">Proposal Sent (Req. 50%)</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, '50% deposit matched via Bancs. If unpaid after 2 weeks: automatic reminder email. If unpaid after 4 weeks: automatic CRM task for sales rep to call client.')">
+                    <div class="funnel-number">08</div>
+                    <div class="funnel-name">Deposit Received</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'Project handed over to installation team. Scheduling, execution, photos, and final payment matching belong to this separate process.')">
+                    <div class="funnel-number">09</div>
+                    <div class="funnel-name">Installation Process</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'Customer dropped out or cancelled prior to the deposit.')">
+                    <div class="funnel-number">10</div>
+                    <div class="funnel-name">Lost</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 12px;">
+                <strong>Automation details:</strong> <span id="funnel-detail-text">Automatic CRM import from partner emails. The system immediately runs a registry/postal API check to verify the address and geolocates it, flagging issues before distribution.</span>
+            </div>
+        </div>
+
+        <!-- Slide 4: Installatie & Veldwerk Proces -->
+        <div class="slide" id="slide-3">
+            <span class="tag">Field Work & Handover</span>
+            <h1 class="slide-title">The Installation Process</h1>
+            <p class="slide-subtitle">Step-by-step workflow for installers on location via the Werkopdracht App.</p>
+            
+            <div class="installation-steps">
+                <div class="inst-step">
+                    <div class="inst-step-num">01</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Assign Installer</div>
+                        <div class="inst-step-desc">System assigns the installer and automatically sends a request with project details.</div>
+                    </div>
+                </div>
+                <div class="inst-step">
+                    <div class="inst-step-num">02</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Assignment Accepted</div>
+                        <div class="inst-step-desc">Installer accepts the job digitally. Status changes in CRM.</div>
+                    </div>
+                </div>
+                <div class="inst-step">
+                    <div class="inst-step-num">03</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Appointment Registered</div>
+                        <div class="inst-step-desc">Installation date is coordinated with the customer and registered in the system.</div>
+                    </div>
+                </div>
+                <div class="inst-step">
+                    <div class="inst-step-num">04</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Installation & Handover (subject to change)</div>
+                        <div class="inst-step-desc">Execution and QR registration. For complications, additional work, or deviations: direct conflict- and approval-flow via the app.</div>
+                    </div>
+                </div>
+                <div class="inst-step">
+                    <div class="inst-step-num">05</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Remaining Invoice Sent</div>
+                        <div class="inst-step-desc">System automatically sends the invoice for the remaining 50% to the customer.</div>
+                    </div>
+                </div>
+                <div class="inst-step">
+                    <div class="inst-step-num">06</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Invoice Paid & Follow-up</div>
+                        <div class="inst-step-desc">Matching via Bancs. If unpaid: automatic reminders after 7 & 14 days. After 30 days: escalation and task for manual collection.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Voortgang & Afstemming -->
+        <div class="slide" id="slide-4">
+            <span class="tag">Alignment</span>
+            <h1 class="slide-title">Progress & Alignment</h1>
+            <p class="slide-subtitle">Close cooperation with 2 fixed progress and feedback moments per week.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">📅</div>
+                    <div>
+                        <div class="feature-title">2x per Week Progress</div>
+                        <div class="feature-text">Short communication loops: we discuss current status, progress, and bottlenecks twice a week.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div>
+                        <div class="feature-title">Proof of Concept Target</div>
+                        <div class="feature-text">Focused drive towards delivering the Proof of Concept on <span class="highlight">July 31st</span>.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div>
+                        <div class="feature-title">Transparent Status</div>
+                        <div class="feature-text">Direct insight into developed features for quick testing, adjustment, and evaluation.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💡</div>
+                    <div>
+                        <div class="feature-title">Iterative Delivery</div>
+                        <div class="feature-text">Process updates and new feedback are processed directly in the next iteration.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Future Considerations -->
+        <div class="slide" id="slide-5">
+            <span class="tag">Future Strategy</span>
+            <h1 class="slide-title">Future Plans & Considerations</h1>
+            <p class="slide-subtitle">Ensuring high availability, safe rollbacks, and interactive AI adjustments.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🤖</div>
+                    <div>
+                        <div class="feature-title">Interactive AI Adjustments</div>
+                        <div class="feature-text">Integrating AI support for smart metercab analysis and UI adjustments.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <div>
+                        <div class="feature-title">Safe Version Control</div>
+                        <div class="feature-text">Zero-downtime acceptance testing and robust rollbacks to ensure business operations are never disrupted.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💾</div>
+                    <div>
+                        <div class="feature-title">Database Changes Attention</div>
+                        <div class="feature-text">UI updates and minor extensions are straightforward, but database schema modifications require strict migrations and backup procedures.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛠️</div>
+                    <div>
+                        <div class="feature-title">SvelteKit & PostgreSQL Stack</div>
+                        <div class="feature-text">SvelteKit (JavaScript) provides the most agile environment for rapid AI prototyping, while PostgreSQL secures robust relational database migrations.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Team & Leads -->
+        <div class="slide" id="slide-6">
+            <span class="tag">Team & Roles</span>
+            <h1 class="slide-title">Lead Distribution & Contacts</h1>
+            <p class="slide-subtitle">Role overview and automatic weights for incoming leads.</p>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar">AK</div>
+                    <div class="member-name">Alona</div>
+                    <div class="member-role">Billing & Operations</div>
+                    <div class="share-pill">50% Leads</div>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">UK</div>
+                    <div class="member-name">Uliana</div>
+                    <div class="member-role">Sales & Follow-up</div>
+                    <div class="share-pill">20% Leads</div>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">EE</div>
+                    <div class="member-name">Elena</div>
+                    <div class="member-role">Sales Support</div>
+                    <div class="share-pill">20% Leads</div>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">MS</div>
+                    <div class="member-name">Melany</div>
+                    <div class="member-role">Sales Rep</div>
+                    <div class="share-pill">10% Leads</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+                Automated emails are sent from <span class="highlight">charger@letmecharge.net</span>. Technical calculations by <span class="highlight">Maria (LugEnergy)</span>.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="controls">
+        <button class="btn" id="prevBtn" onclick="prevSlide()">← Previous</button>
+        <span class="slide-counter" id="slideCounter">Slide 1 of 7</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateSlideVisibility() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Progress bar
+            const percent = (currentSlide / (slides.length - 1)) * 100;
+            progressBar.style.width = percent + '%';
+
+            // Counter
+            slideCounter.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+
+            // Buttons state
+            prevBtn.style.visibility = currentSlide === 0 ? 'hidden' : 'visible';
+            if (currentSlide === slides.length - 1) {
+                nextBtn.textContent = 'End';
+            } else {
+                nextBtn.textContent = 'Next →';
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlideVisibility();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideVisibility();
+            }
+        }
+
+        function selectFunnel(card, detailText) {
+            document.querySelectorAll('.funnel-card').forEach(c => c.classList.remove('active-step'));
+            card.classList.add('active-step');
+            document.getElementById('funnel-detail-text').textContent = detailText;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Init
+        updateSlideVisibility();
+    </script>
+</body>
+</html>
