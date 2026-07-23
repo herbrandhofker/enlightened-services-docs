@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LetMeCharge CRM & Automation</title>
+    <title>LetMeCharge & LetMeManage my IT - Software development and today's Artificial Intelligence</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -147,7 +147,7 @@
         /* Funnel Steps Layout (Slide 3) */
         .funnel-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
             margin-top: 1rem;
         }
@@ -332,6 +332,44 @@
             border: 1px solid rgba(139, 92, 246, 0.2);
         }
 
+        /* Pagination Dots */
+        .pagination-dots {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .dot:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            transform: translateY(-1px);
+        }
+
+        .dot.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--primary-glow);
+            transform: scale(1.1);
+        }
+
         /* Footer Controls */
         .controls {
             display: flex;
@@ -472,10 +510,10 @@
         
         <!-- Slide 1: Welcome -->
         <div class="slide slide-hero active" id="slide-0">
-            <span class="tag">LetMeCharge CRM</span>
-            <h1>CRM & Automation</h1>
+            <span class="tag">LetMeCharge & LetMeManage my IT</span>
+            <h1>Software development and today's Artificial Intelligence</h1>
             <p class="slide-subtitle" style="font-size: 1.5rem; margin-top: 1rem; max-width: 700px;">
-                Optimizing and scaling the EV charger installation process with Enlightened Apps.
+                A proposal to an IT that is integrated, fluent in processes and managable through AI instructions
             </p>
             <div style="margin-top: 2rem;">
                 <button class="btn btn-primary" onclick="nextSlide()">Start Presentation →</button>
@@ -485,15 +523,15 @@
         <!-- Slide 2: Doelstelling -->
         <div class="slide" id="slide-1">
             <span class="tag">The Mission</span>
-            <h1 class="slide-title">Why Automation?</h1>
-            <p class="slide-subtitle">We transform manual actions into a seamless, scalable process.</p>
+            <h1 class="slide-title">Why Enlightened Services Approach?</h1>
+            <p class="slide-subtitle">For the management of LetMeCharge we want to transform manual actions into a seamless , adaptable process</p>
             
             <div class="features-list">
                 <div class="feature-item">
                     <div class="feature-icon">⚡</div>
                     <div>
-                        <div class="feature-title">Faster Turnaround</div>
-                        <div class="feature-text">Automatic triggers shorten the wait time for video uploads and proposal approvals.</div>
+                        <div class="feature-title">Faster Communication</div>
+                        <div class="feature-text">Towards customers and between employees of LetMecharge</div>
                     </div>
                 </div>
                 <div class="feature-item">
@@ -522,50 +560,42 @@
 
         <!-- Slide 3: De Funnel -->
         <div class="slide" id="slide-2">
-            <span class="tag">Process Flow</span>
-            <h1 class="slide-title">The 10 Funnel Statuses</h1>
-            <p class="slide-subtitle">Click on a status to view the background automation.</p>
+            <span class="tag">Proces Flow Sales</span>
+            <h1 class="slide-title">The 8 statuses of the Sales Workflow</h1>
+            <p class="slide-subtitle">In the CRM these statusses are registered</p>
             
             <div class="funnel-grid">
                 <div class="funnel-card active-step" onclick="selectFunnel(this, 'Automatic CRM import from partner emails. The system immediately runs a registry/postal API check to verify the address and geolocates it, flagging issues before distribution.')">
                     <div class="funnel-number">01</div>
-                    <div class="funnel-name">New Lead</div>
+                    <div class="funnel-name">Intake new leads</div>
                 </div>
                 <div class="funnel-card" onclick="selectFunnel(this, 'First contact by sales rep and direct request for the situation video.')">
                     <div class="funnel-number">02</div>
-                    <div class="funnel-name">Contacted (Req. Video)</div>
+                    <div class="funnel-name">First contact with requests</div>
                 </div>
-                <div class="funnel-card" onclick="selectFunnel(this, 'System awaits video. Automatic email sent with unique upload link.')">
+                <div class="funnel-card" onclick="selectFunnel(this, 'System awaits video. Automatic email sent with unique upload link. If no video after 48 hours: automatic reminder email. After 96 hours: sales gets a calling task.')">
                     <div class="funnel-number">03</div>
-                    <div class="funnel-name">Awaiting Video</div>
-                </div>
-                <div class="funnel-card" onclick="selectFunnel(this, 'No video? Automatic mail after 48 hours. After 96 hours, sales gets a calling task.')">
-                    <div class="funnel-number">04</div>
-                    <div class="funnel-name">Video Reminder</div>
+                    <div class="funnel-name">Awaiting details (with reminder if needed)</div>
                 </div>
                 <div class="funnel-card" onclick="selectFunnel(this, 'Customer uploads video and enters estimated cable distance in meters. Automatic notification to Maria (LugEnergy) for calculation.')">
-                    <div class="funnel-number">05</div>
-                    <div class="funnel-name">Video Received</div>
+                    <div class="funnel-number">04</div>
+                    <div class="funnel-name">Details (video etc) received (maybe with clarifications/communication)</div>
                 </div>
                 <div class="funnel-card" onclick="selectFunnel(this, 'Maria prepares the quotation/calculation and sends it to the system.')">
-                    <div class="funnel-number">06</div>
+                    <div class="funnel-number">05</div>
                     <div class="funnel-name">Proposal Created</div>
                 </div>
                 <div class="funnel-card" onclick="selectFunnel(this, 'System adds 10% margin, sends the quotation, and requests the 50% deposit.')">
-                    <div class="funnel-number">07</div>
-                    <div class="funnel-name">Proposal Sent (Req. 50%)</div>
+                    <div class="funnel-number">06</div>
+                    <div class="funnel-name">Proposal (offering) created with 50% prepayment</div>
                 </div>
                 <div class="funnel-card" onclick="selectFunnel(this, '50% deposit matched via Bancs. If unpaid after 2 weeks: automatic reminder email. If unpaid after 4 weeks: automatic CRM task for sales rep to call client.')">
+                    <div class="funnel-number">07</div>
+                    <div class="funnel-name">Prepayment received</div>
+                </div>
+                <div class="funnel-card" onclick="selectFunnel(this, 'Prepayment matched. The system automatically converts the Lead to a Customer profile and initiates the Production Flow.')">
                     <div class="funnel-number">08</div>
-                    <div class="funnel-name">Deposit Received</div>
-                </div>
-                <div class="funnel-card" onclick="selectFunnel(this, 'Project handed over to installation team. Scheduling, execution, photos, and final payment matching belong to this separate process.')">
-                    <div class="funnel-number">09</div>
-                    <div class="funnel-name">Installation Process</div>
-                </div>
-                <div class="funnel-card" onclick="selectFunnel(this, 'Customer dropped out or cancelled prior to the deposit.')">
-                    <div class="funnel-number">10</div>
-                    <div class="funnel-name">Lost</div>
+                    <div class="funnel-name">Lead becomes Customer</div>
                 </div>
             </div>
             
@@ -576,11 +606,18 @@
 
         <!-- Slide 4: Installatie & Veldwerk Proces -->
         <div class="slide" id="slide-3">
-            <span class="tag">Field Work & Handover</span>
-            <h1 class="slide-title">The Installation Process</h1>
-            <p class="slide-subtitle">Step-by-step workflow for installers on location via the Werkopdracht App.</p>
+            <span class="tag">Proces flow Production</span>
+            <h1 class="slide-title">Proces flow Production</h1>
+            <p class="slide-subtitle">In the CRM for the customer these statussen are registered</p>
             
             <div class="installation-steps">
+                <div class="inst-step">
+                    <div class="inst-step-num">00</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Project for installation created</div>
+                        <div class="inst-step-desc">The project record is automatically initialized once the lead becomes a customer.</div>
+                    </div>
+                </div>
                 <div class="inst-step">
                     <div class="inst-step-num">01</div>
                     <div class="inst-step-content">
@@ -592,34 +629,41 @@
                     <div class="inst-step-num">02</div>
                     <div class="inst-step-content">
                         <div class="inst-step-title">Assignment Accepted</div>
-                        <div class="inst-step-desc">Installer accepts the job digitally. Status changes in CRM.</div>
+                        <div class="inst-step-desc">Installer accepts the job digitally.</div>
                     </div>
                 </div>
                 <div class="inst-step">
                     <div class="inst-step-num">03</div>
                     <div class="inst-step-content">
-                        <div class="inst-step-title">Appointment Registered</div>
+                        <div class="inst-step-title">Appointment registered by Installer</div>
                         <div class="inst-step-desc">Installation date is coordinated with the customer and registered in the system.</div>
                     </div>
                 </div>
                 <div class="inst-step">
                     <div class="inst-step-num">04</div>
                     <div class="inst-step-content">
-                        <div class="inst-step-title">Installation & Handover (subject to change)</div>
-                        <div class="inst-step-desc">Execution and QR registration. For complications, additional work, or deviations: direct conflict- and approval-flow via the app.</div>
+                        <div class="inst-step-title">Installation executed</div>
+                        <div class="inst-step-desc">acceptance by customer received (optional additional work with acceptance)</div>
                     </div>
                 </div>
                 <div class="inst-step">
                     <div class="inst-step-num">05</div>
                     <div class="inst-step-content">
-                        <div class="inst-step-title">Remaining Invoice Sent</div>
-                        <div class="inst-step-desc">System automatically sends the invoice for the remaining 50% to the customer.</div>
+                        <div class="inst-step-title">Invoice (with possible extra work) prepared</div>
+                        <div class="inst-step-desc">System automatically prepares the invoice for the remaining 50% to the customer.</div>
                     </div>
                 </div>
                 <div class="inst-step">
                     <div class="inst-step-num">06</div>
                     <div class="inst-step-content">
-                        <div class="inst-step-title">Invoice Paid & Follow-up</div>
+                        <div class="inst-step-title">Invoice OK and sent</div>
+                        <div class="inst-step-desc">Invoice is sent to the customer after validation of potential extra work.</div>
+                    </div>
+                </div>
+                <div class="inst-step">
+                    <div class="inst-step-num">07</div>
+                    <div class="inst-step-content">
+                        <div class="inst-step-title">Payment Invoice received , project finished</div>
                         <div class="inst-step-desc">Matching via Bancs. If unpaid: automatic reminders after 7 & 14 days. After 30 days: escalation and task for manual collection.</div>
                     </div>
                 </div>
@@ -628,8 +672,8 @@
 
         <!-- Slide 5: Voortgang & Afstemming -->
         <div class="slide" id="slide-4">
-            <span class="tag">Alignment</span>
-            <h1 class="slide-title">Progress & Alignment</h1>
+            <span class="tag">IT Implementation</span>
+            <h1 class="slide-title">Iterative development of the IT for LetMeCharge by Enlightened Services and LetMeCharge</h1>
             <p class="slide-subtitle">Close cooperation with 2 fixed progress and feedback moments per week.</p>
             
             <div class="features-list">
@@ -638,13 +682,6 @@
                     <div>
                         <div class="feature-title">2x per Week Progress</div>
                         <div class="feature-text">Short communication loops: we discuss current status, progress, and bottlenecks twice a week.</div>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🎯</div>
-                    <div>
-                        <div class="feature-title">Proof of Concept Target</div>
-                        <div class="feature-text">Focused drive towards delivering the Proof of Concept on <span class="highlight">July 31st</span>.</div>
                     </div>
                 </div>
                 <div class="feature-item">
@@ -659,6 +696,13 @@
                     <div>
                         <div class="feature-title">Iterative Delivery</div>
                         <div class="feature-text">Process updates and new feedback are processed directly in the next iteration.</div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div>
+                        <div class="feature-title">Alfa and Beta tests environment to move fast to Production</div>
+                        <div class="feature-text">We present starting 31 juli a fully working test environment with demo data for testing the progres. Active involvement in testing and feedback will be appreciated</div>
                     </div>
                 </div>
             </div>
@@ -695,57 +739,21 @@
                 <div class="feature-item">
                     <div class="feature-icon">🛠️</div>
                     <div>
-                        <div class="feature-title">SvelteKit & PostgreSQL Stack</div>
-                        <div class="feature-text">SvelteKit (JavaScript) provides the most agile environment for rapid AI prototyping, while PostgreSQL secures robust relational database migrations.</div>
+                        <div class="feature-title">SvelteKit/Rust & PostgreSQL Stack</div>
+                        <div class="feature-text">SvelteKit provides the most agile environment for rapid AI prototyping, while PostgreSQL secures robust relational database migrations. We follow the underground developments based on Rust actively and adopt when stable.</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 7: Team & Leads -->
-        <div class="slide" id="slide-6">
-            <span class="tag">Team & Roles</span>
-            <h1 class="slide-title">Lead Distribution & Contacts</h1>
-            <p class="slide-subtitle">Role overview and automatic weights for incoming leads.</p>
-            
-            <div class="team-grid">
-                <div class="team-card">
-                    <div class="avatar">AK</div>
-                    <div class="member-name">Alona</div>
-                    <div class="member-role">Billing & Operations</div>
-                    <div class="share-pill">50% Leads</div>
-                </div>
-                <div class="team-card">
-                    <div class="avatar">UK</div>
-                    <div class="member-name">Uliana</div>
-                    <div class="member-role">Sales & Follow-up</div>
-                    <div class="share-pill">20% Leads</div>
-                </div>
-                <div class="team-card">
-                    <div class="avatar">EE</div>
-                    <div class="member-name">Elena</div>
-                    <div class="member-role">Sales Support</div>
-                    <div class="share-pill">20% Leads</div>
-                </div>
-                <div class="team-card">
-                    <div class="avatar">MS</div>
-                    <div class="member-name">Melany</div>
-                    <div class="member-role">Sales Rep</div>
-                    <div class="share-pill">10% Leads</div>
-                </div>
-            </div>
-            
-            <div style="margin-top: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
-                Automated emails are sent from <span class="highlight">charger@letmecharge.net</span>. Technical calculations by <span class="highlight">Maria (LugEnergy)</span>.
-            </div>
-        </div>
+
 
     </div>
 
     <!-- Navigation Footer -->
     <div class="controls">
         <button class="btn" id="prevBtn" onclick="prevSlide()">← Previous</button>
-        <span class="slide-counter" id="slideCounter">Slide 1 of 7</span>
+        <div class="pagination-dots" id="paginationDots"></div>
         <button class="btn btn-primary" id="nextBtn" onclick="nextSlide()">Next →</button>
     </div>
 
@@ -753,9 +761,23 @@
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         const progressBar = document.getElementById('progressBar');
-        const slideCounter = document.getElementById('slideCounter');
+        const paginationDots = document.getElementById('paginationDots');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
+
+        function initPagination() {
+            paginationDots.innerHTML = '';
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.textContent = index + 1;
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateSlideVisibility();
+                });
+                paginationDots.appendChild(dot);
+            });
+        }
 
         function updateSlideVisibility() {
             slides.forEach((slide, index) => {
@@ -770,8 +792,14 @@
             const percent = (currentSlide / (slides.length - 1)) * 100;
             progressBar.style.width = percent + '%';
 
-            // Counter
-            slideCounter.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+            // Highlight active dot
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
 
             // Buttons state
             prevBtn.style.visibility = currentSlide === 0 ? 'hidden' : 'visible';
@@ -812,6 +840,7 @@
         });
 
         // Init
+        initPagination();
         updateSlideVisibility();
     </script>
 </body>
